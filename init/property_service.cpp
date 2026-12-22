@@ -859,6 +859,7 @@ static void update_sys_usb_config() {
     // emulators don't have USB, they enable adb another way.
     const bool add_adb_func = android::base::GetBoolProperty("ro.debuggable", false) &&
                               android::base::GetBoolProperty("ro.adb.has_usb", true);
+    const bool debug_enabled = android::base::GetBoolProperty("persist.sys.debug_enabled", false);
 
     std::string config = android::base::GetProperty("persist.sys.usb.config", "");
     // b/150130503, add (config == "none") condition here to prevent appending
